@@ -8,7 +8,7 @@ Create-and-settlements server pack.
 | Minecraft | 1.21.1 |
 | Mod loader | NeoForge 21.1.243 |
 | Launcher | PrismLauncher (`OneSix` instance) |
-| Mods | 107 |
+| Mods | 108 |
 | Recommended RAM | 6096 MB (fixed heap, see below) |
 
 The current commit on `main` is **Server Pack 4**.
@@ -22,7 +22,7 @@ This repo tracks the **pack**, not a playable install. Committed:
 - `minecraft/kubejs/`, `minecraft/local/kubejs/` — KubeJS scripts and data
 - `minecraft/moonlight-global-datapacks/` — the pack's own fix datapacks (see Known issues)
 - `minecraft/schematics/`, `minecraft/resourcepacks/`, `minecraft/options.txt`
-- `minecraft/mods/.index/` — packwiz metadata for all 99 Prism-installed mods
+- `minecraft/mods/.index/` — packwiz metadata for all 100 Prism-installed mods
 - eight loose jars in `minecraft/mods/` (see below)
 - `scripts/` — the `instance.cfg` clean filter (see Committing)
 
@@ -33,7 +33,7 @@ generated auth token — KubeJS regenerates it on first run).
 
 ## The mod jars
 
-99 of the 107 mods were installed through Prism, so `minecraft/mods/.index/*.pw.toml`
+100 of the 108 mods were installed through Prism, so `minecraft/mods/.index/*.pw.toml`
 records each one's project ID, exact version, download URL and sha512. Those jars are
 **not** committed — they are reproducible from the index and mostly aren't licensed for
 redistribution anyway.
@@ -82,7 +82,7 @@ knowing that is what you are buying.
 
 **The heap is fixed at 6096 MB.** `MinMemAlloc` equals `MaxMemAlloc` so the JVM never spends the
 first session growing the heap, and `instance.cfg` sets G1 flags (Aikar's set, tuned for a heap
-under 12 GB) instead of running G1 stock under 107 mods. If you change `MaxMemAlloc`, change
+under 12 GB) instead of running G1 stock under 108 mods. If you change `MaxMemAlloc`, change
 `MinMemAlloc` with it.
 
 ## Mod version policy
