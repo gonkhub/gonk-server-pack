@@ -44,7 +44,7 @@ Eight jars were installed by hand and have no index entry, so they are committed
 |---|---|
 | `thee-1.0.0.jar` | **custom** — settlements/economy mod, source at `thee-template-1.21.1` |
 | `chaosgate-1.0.0.jar` | **custom** — enemy spawn tweaks |
-| `omnifix-1.2.0.jar` | **custom** — compatibility patches, source at `Desktop/omnifix` |
+| `omnifix-1.2.1.jar` | **custom** — compatibility patches + the windmill altitude bonus, source at `Desktop/omnifix-gonk` (branch `gonk`) |
 | `akschematics-1.1.0.jar` | **custom** — Schematicannon charges for socketed gems, source at `Desktop/akschematics` |
 | `kubejs-neoforge-2101.7.2-build.368.jar` | third-party, hand-installed |
 | `kubejs-create-neoforge-2101.3.1-build.18.jar` | third-party, hand-installed |
@@ -104,6 +104,29 @@ Gem Cutter, Blaze Composer and Affix Augmentor economy all come from 2.5.0, and
 `config/create_enchantment_industry-apotheosis-server.toml` is entirely 2.5.0 settings. Pinning
 back to a stable CEI would delete that content and the balance work on top of it. It stays, and
 `omnifix` contains the guard that stops its broken Ponder scene from being fatal (see below).
+
+## Gameplay tweaks
+
+### Windmills turn faster the higher they are built
+
+`omnifix` 1.2.1 multiplies a Create windmill's speed by the height of its Windmill Bearing. Below
+sea level (Y 63) nothing changes; from there the multiplier rises in a straight line to 2x at the
+build limit (Y 320). A full 16 RPM windmill therefore turns at about 24 RPM around Y 190 and 32 RPM
+at the top, and because a generator's stress capacity scales with its speed, it supplies
+proportionally more SU too. Speeds are rounded to whole RPM and never exceed Create's
+`maxRotationSpeed`. The bonus is read when the windmill assembles, so an existing windmill picks it
+up the next time it is stopped and started.
+
+The numbers are in `<world>/serverconfig/omnifix-server.toml` (`windmillAltitude`: `enabled`,
+`startY`, `fullY`, `maxMultiplier`). `enabled = false` restores Create's own speed everywhere.
+
+Why a mixin in `omnifix` and why 1.2.1, not the newest omnifix: the windmill formula lives in
+`WindmillBearingBlockEntity.getGeneratedSpeed()` and Create offers no config or event for it, so a
+datapack or KubeJS cannot reach it. The `Desktop/omnifix` tree (1.3.0 and up) is the nations pack's
+line: it cut the Apokinetics Kinetic Pylon fix this pack still needs and adds a Far From Home
+monster-scaling rewrite tuned for nations' continents. 1.2.1 is therefore built on a separate
+`gonk` branch (worktree `Desktop/omnifix-gonk`) from the 1.2.0 source, verified byte-identical to
+the 1.2.0 jar for every class 1.2.0 had, plus the windmill patch and its config.
 
 ## Known issues
 
